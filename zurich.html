@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>BER News Ticker mit fester Uhrzeit</title>
+
+<style>
+  body {
+    margin: 0;
+    background: transparent;
+    overflow: hidden;
+    font-family: Calibri, sans-serif;
+  }
+
+  /* Obere Leiste */
+  .headline-bar {
+    position: fixed;
+    bottom: 60px;
+    width: 100%;
+    height: 30px;
+    background-color: black;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 2px solid black;
+    box-sizing: border-box;
+  }
+
+  .headline-bar::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+  }
+
+  /* Ticker */
+  .ticker {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #c40000;
+    display: flex;
+    align-items: center;
+    border-top: 4px solid white;
+    border-bottom: 4px solid white;
+    box-sizing: border-box;
+  }
+
+  /* Uhr */
+  .clock {
+    background-color: black;
+    color: white;
+    font-size: 30px;
+    height: 100%;
+    width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Nachrichtenbereich */
+  .messages {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .message {
+    position: absolute;
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+    opacity: 0;
+    visibility: hidden;
+    animation: fadeCycle 190s infinite;
+  }
+
+  /* 20 Nachrichten mit 9.5 Sekunden Abstand */
+  .message:nth-child(1)  { animation-delay: 0s; }
+  .message:nth-child(2)  { animation-delay: 9.5s; }
+  .message:nth-child(3)  { animation-delay: 19s; }
+  .message:nth-child(4)  { animation-delay: 28.5s; }
+  .message:nth-child(5)  { animation-delay: 38s; }
+  .message:nth-child(6)  { animation-delay: 47.5s; }
+  .message:nth-child(7)  { animation-delay: 57s; }
+  .message:nth-child(8)  { animation-delay: 66.5s; }
+  .message:nth-child(9)  { animation-delay: 76s; }
+  .message:nth-child(10) { animation-delay: 85.5s; }
+  .message:nth-child(11) { animation-delay: 95s; }
+  .message:nth-child(12) { animation-delay: 104.5s; }
+  .message:nth-child(13) { animation-delay: 114s; }
+  .message:nth-child(14) { animation-delay: 123.5s; }
+  .message:nth-child(15) { animation-delay: 133s; }
+  .message:nth-child(16) { animation-delay: 142.5s; }
+  .message:nth-child(17) { animation-delay: 152s; }
+  .message:nth-child(18) { animation-delay: 161.5s; }
+  .message:nth-child(19) { animation-delay: 171s; }
+  .message:nth-child(20) { animation-delay: 180.5s; }
+
+  @keyframes fadeCycle {
+    0% { opacity: 0; visibility: hidden; }
+
+    /* schnelles Einblenden */
+    0.26% { opacity: 1; visibility: visible; }
+
+    /* 8 Sekunden sichtbar */
+    4.47% { opacity: 1; visibility: visible; }
+
+    /* 0.5 Sekunden weich ausfaden */
+    4.73% { opacity: 0; visibility: visible; }
+
+    /* 1 Sekunde Pause */
+    5% { opacity: 0; visibility: hidden; }
+
+    100% { opacity: 0; visibility: hidden; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="headline-bar">
+  Munich Airport News
+</div>
+
+<div class="ticker">
+  <div class="clock" id="clock">00:00:00</div>
+
+  <div class="messages">
+    <div class="message">🔴 Willkommen am Flughafen München</div>
+    <div class="message">🔴 Air China B777-300 nach Peking um 13:00 Uhr</div>
+    <div class="message">🔴 Thai Airways A350-900 nach Bangkok um 14:25 Uhr</div>
+    <div class="message">🔴 Lufthansa A380 nach Boston um 15:15 Uhr</div>
+    <div class="message">🔴 United Airlines mit 12 Flugbewegungen am MUC</div>
+    <div class="message">🔴 Air France mit 10 Flugbewegungen am MUC</div>
+    <div class="message">🔴 Turkish Airlines mit 8 Flugbewegungen am MUC</div>
+    <div class="message">🔴 Wetter am MUC/EDDM: 0 bis 15 Grad und sonnig</div>
+    <div class="message">🔴 United Airlines B787-9 aus Denver um 14:10 Uhr</div>
+    <div class="message">🔴 Qatar Airways B787-9 aus Doha um 14:30 Uhr</div>
+
+    <div class="message">🔴 Welcome to Munich Airport</div>
+    <div class="message">🔴 Air China B777-300 to Beijing at 1:00 pm</div>
+    <div class="message">🔴 Thai Airways A350-900 to Bangkok at 2:25 pm</div>
+    <div class="message">🔴 Lufthansa A380 to Boston at 3:15 pm</div>
+    <div class="message">🔴 United Airlines with 12 movements at MUC today</div>
+    <div class="message">🔴 Air France with 10 movements at MUC today</div>
+    <div class="message">🔴 Turkish Airlines with 8 movements at MUC today</div>
+    <div class="message">🔴 Weather at MUC/EDDM: 0 to 15 degrees and sunny</div>
+    <div class="message">🔴 United Airlines B787-9 from Denver at 2:10 pm</div>
+    <div class="message">🔴 Qatar Airways B787-9 from Doha at 2:30 pm</div>
+  </div>
+</div>
+
+<script>
+  function updateClockBerlin() {
+    const clock = document.getElementById('clock');
+    const now = new Date();
+    const options = {
+      timeZone: 'Europe/Berlin',
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    };
+    clock.textContent = now.toLocaleTimeString('de-DE', options);
+  }
+
+  updateClockBerlin();
+  setInterval(updateClockBerlin, 1000);
+</script>
+
+</body>
+</html>
